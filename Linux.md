@@ -29,7 +29,7 @@ Then clone the latest release of SFML from Github.
 ```sh
 git clone https://github.com/SFML/SFML
 cd SFML
-# Get latest release version (2.4)
+# Get latest release version (2.5)
 git checkout $(git describe --tags $(git rev-list --tags --max-count=1))
 cd ..
 ```
@@ -39,7 +39,7 @@ Do the same for CSFML, a dependency for rust-sfml.
 ```sh
 git clone https://github.com/SFML/CSFML
 cd CSFML
-# Get latest release version (2.4)
+# Get latest release version (2.5)
 git checkout $(git describe --tags $(git rev-list --tags --max-count=1))
 cd ..
 ```
