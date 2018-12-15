@@ -1,4 +1,5 @@
 🚧🚧🚧🚧🚧I still need time to finish it (@fabienjuif) 🚧🚧🚧🚧🚧
+🚧🚧I want to make a small paragraph about using it into your project, and then standardize how I export env variable 🚧🚧
 
 
 # Prerequisites
@@ -27,6 +28,7 @@ git checkout $(git describe --tags $(git rev-list --tags --max-count=1))
 cd ..
 ## SFML
 git clone https://github.com/SFML/SFML.git
+cd SFML
 ### - latest stable release
 git checkout $(git describe --tags $(git rev-list --tags --max-count=1))
 cd ..
@@ -40,11 +42,10 @@ cmake .
 make all
 cd ..
 
-## Tell CSFML where to find SFML
-export SFML_DIR="$(pwd -P)/../SFML"
-
 ## CSFML
 cd CSFML
+### - tell CSFML where to find SFML
+export SFML_DIR="$(pwd -P)/../SFML"
 cmake -DCMAKE_MODULE_PATH="$SFML_DIR/cmake" .
 make all
 cd ..
@@ -56,7 +57,9 @@ cd rust-sfml
 
 ## telling where to find dependencies libs
 export LIBRARY_PATH=$(pwd)/../SFML/lib:$(pwd)/../CSFML/lib
+export DYLD_LIBRARY_PATH=$(pwd)/../SFML/lib:$(pwd)/../CSFML/lib
 
 ## runing pong example
+cd examples
 cargo run --example pong
 ```
