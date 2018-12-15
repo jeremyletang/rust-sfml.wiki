@@ -1,10 +1,14 @@
+> Note that_ In this page we don't install libraries to the system (we are not calling sudo make install).
+
 # Prerequisites
   * **git**: `brew install git`
   * **cmake**: `brew install cmake`
 
-# Running examples
-In this page we don't install libraries to the system (we are not calling sudo make install).
+## Summary
+ - [Running this repository examples](#running-examples)
+ - [Creating your project!](#creating-your-project)
 
+# Running examples
 ## Fetching dependencies
 ```sh
 ## create your project name
@@ -47,7 +51,7 @@ make all
 cd ..
 ```
 
-## Launch pong example
+## Launching pong example
 ```sh
 cd rust-sfml
 
