@@ -74,8 +74,6 @@ cd my-project
 ## create a vendors directory containing dependencies
 mkdir vendors
 cd vendors
-## rust-sfml
-git clone https://github.com/jeremyletang/rust-sfml.git
 ## CSFML
 git clone https://github.com/SFML/CSFML.git
 cd CSFML
