@@ -1,5 +1,7 @@
 > Note that_ In this page we don't install libraries to the system (we are not calling sudo make install).
 
+> You can find a starter here: https://github.com/fabienjuif/rust-sfml-starter
+
 # Prerequisites
   * **git**: `brew install git`
   * **cmake**: `brew install cmake`
