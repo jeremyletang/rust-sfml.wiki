@@ -9,8 +9,7 @@ If you have versions lower than 2.4 from `apt` for example, remove that before i
 # Installation
 If your OS is **Archlinux**, you can do
 
-```sudo pacman -S sfml csfml
-```
+`sudo pacman -S sfml csfml`
 
 
 ## Dependencies
