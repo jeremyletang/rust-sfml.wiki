@@ -18,3 +18,5 @@
 * Build your project
   * Copy the `*.dll` files from `CSFML\bin` to the working directory of your compiled executable (usually `target\debug` or `target\release`)
   * Note: You only need to copy the `*.dll` files that correspond to the rust-sfml modules you are using. e.g.  copy `csfml-graphics-2.dll` if your code contains `using sfml::graphics`.
+
+> Note: If you cloned this repo to test the examples you need to copy the `*.dll` files from `SFML\bin` to `target\debug\examples` or `target\release\examples`. You only need to copy the `*.dll` files that correspond to the rust-sfml modules you are using. e.g.  copy `sfml-graphics-2.dll` if your code contains `using sfml::graphics`.
