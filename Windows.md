@@ -16,5 +16,5 @@
   * Copy the `*.lib` files from `CSFML\lib\msvc` and `SFML\lib` to `C:\Users\[USERNAME]\.rustup\toolchains\[RUST_TOOLCHAIN]\lib\rustlib\[MSVC_TOOLCHAIN]\lib`
   * If you change Rust toolchains, make sure to copy the `*.lib` files to the new toolchain's directory as well.
 * Build your project
-  * Copy the `*.dll` files from `SFML\bin` to the working directory of your compiled executable (usually `target\debug` or `target\release`)
-  * Note: You only need to copy the `*.dll` files that correspond to the rust-sfml modules you are using. e.g.  copy `sfml-graphics-2.dll` if your code contains `using sfml::graphics`.
+  * Copy the `*.dll` files from `CSFML\bin` to the working directory of your compiled executable (usually `target\debug` or `target\release`)
+  * Note: You only need to copy the `*.dll` files that correspond to the rust-sfml modules you are using. e.g.  copy `csfml-graphics-2.dll` if your code contains `using sfml::graphics`.
