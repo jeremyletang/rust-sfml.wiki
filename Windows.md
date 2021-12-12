@@ -7,6 +7,8 @@
 
 # For MSVC Toolchains
 * Download the archived precompiled Visual C++ [SFML](https://www.sfml-dev.org/download/sfml/2.5.1/) and [CSFML](https://www.sfml-dev.org/download/csfml/) libraries for SFML. Extract both zip files to a preferred location for libraries. i.e. D:\libs\x64\
+* Download [LLVM](https://github.com/llvm/llvm-project/releases/latest)
+  * Set for path for user or users during install.
 * Set environment variables:
   * SFML_INCLUDE_DIR=D:\libs\x64\SFML-2.5.1\include
   * SFML_LIBS_DIR=D:\libs\x64\SFML-2.5.1\lib
