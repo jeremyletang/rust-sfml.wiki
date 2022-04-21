@@ -11,6 +11,10 @@ If your OS is **Archlinux**, you can do
 
 `sudo pacman -S sfml csfml`
 
+for **Ubuntu** and its derivatives you can do
+
+`sudo apt install libsfml-dev libcsfml-doc`
+
 
 ## Dependencies
 
