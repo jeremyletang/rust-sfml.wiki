@@ -9,11 +9,11 @@ If you have versions lower than 2.4 from `apt` for example, remove that before i
 # Installation
 If your OS is **Archlinux**, you can do
 
-`sudo pacman -S sfml csfml`
+`sudo pacman -S sfml`
 
 for **Ubuntu** and its derivatives you can do
 
-`sudo apt install libsfml-dev libcsfml-doc`
+`sudo apt install libsfml-dev`
 
 
 ## Dependencies
@@ -42,17 +42,7 @@ git checkout $(git describe --tags $(git rev-list --tags --max-count=1))
 cd ..
 ```
 
-Do the same for CSFML, a dependency for rust-sfml.
-
-```sh
-git clone https://github.com/SFML/CSFML
-cd CSFML
-# Get latest release version (2.5)
-git checkout $(git describe --tags $(git rev-list --tags --max-count=1))
-cd ..
-```
-
-Then install SFML. SFML must be installed before CSFML as CSFML depends on the built version of SFML to build.
+Then install SFML.
 ```sh
 cd SFML
 cmake .
@@ -61,40 +51,9 @@ sudo make install
 cd ..
 ```
 
-Then install CSFML
-
-```sh
-cd CSFML
-SFML="$(realpath ../SFML)"
-cmake -DCMAKE_MODULE_PATH="$SFML/cmake/Modules" .
-make all
-sudo make install
-cd ..
-```
-
 That's it. You now have SFML installed and can now run Rust-SFML.
 
 ### Common warning messages
-
-```
-/usr/bin/ld: warning: libsfml-window.so.2.4, needed by //usr/local/lib/libcsfml-graphics.so, may conflict with libsfml-window.so.2.3
-```
-If `ld` cannot find `lcsfml-something` that means that the linker can't find the libraries and try reinstalling them following the next instruction:
-After doing `make all` modify the first lines of the `cmake_install.cmake` from
-```
-if(NOT DEFINED CMAKE_INSTALL_PREFIX)
-  set(CMAKE_INSTALL_PREFIX "/usr/local")
-endif()
-```
-to
-```
-if(NOT DEFINED CMAKE_INSTALL_PREFIX)
-  set(CMAKE_INSTALL_PREFIX "/usr")
-endif()
-```
-Why that? The linker would not find the libraries if they are installed in the `/usr/local/lib`
-
-You have a conflicting version of SFML installed. Remove all versions that are not 2.4
 
 ```
 //usr/local/lib/libsfml-graphics.so: undefined reference to `__cpu_model'
