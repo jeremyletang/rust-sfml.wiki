@@ -7,6 +7,8 @@ Then you can set the following environment variables:
 - `SFML_INCLUDE_DIR` to `C:/Users/Me/Downloads/SFML/include`.
 - `SFML_LIBS_DIR` to `C:/Users/Me/Downloads/SFML/lib`.
 
+You might need to log out and back in for environment variables to take effect.
+
 This should let rust-sfml build correctly.
 
 When you want to run your rust-sfml project, you should copy the .dlls inside `C:/Users/Me/Downloads/SFML/bin` to your projects `target/debug` or `/target/release` folder. Or possibly the working directory. I'm not sure if that's necessary.
