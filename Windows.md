@@ -3,8 +3,9 @@ NOTE: This article is severely outdated and needs to be updated.
 The gist of setting up SFML on windows is to download the SFML version matching your toolchain from https://www.sfml-dev.org/download/sfml/2.5.1/, then extract it to a place of your liking, say, `C:/Users/Me/Downloads/SFML`.
 
 Then you can set the following environment variables:
-`SFML_INCLUDE_DIR` to `C:/Users/Me/Downloads/SFML/include`.
-`SFML_LIBS_DIR` to `C:/Users/Me/Downloads/SFML/lib`.
+
+- `SFML_INCLUDE_DIR` to `C:/Users/Me/Downloads/SFML/include`.
+- `SFML_LIBS_DIR` to `C:/Users/Me/Downloads/SFML/lib`.
 
 This should let rust-sfml build correctly.
 
