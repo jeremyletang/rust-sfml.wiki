@@ -114,12 +114,6 @@ make all
 cd ..
 ```
 
-## Installing SFML crates
-Add this line to your Cargo.toml dependencies:
- - `sfml = "0.14.0"`
-
-Then install dependencies: `cargo build`
-
 ## Running
 Open `src/main.rs` and add these lines:
 ```rust
