@@ -1,127 +1,73 @@
-> Note that_ In this page we don't install libraries to the system (we are not calling sudo make install).
-
-> You can find a starter here: https://github.com/fabienjuif/rust-sfml-starter
+> You can find an (out-of-date) starter here: https://github.com/fabienjuif/rust-sfml-starter
 
 # Prerequisites
-  * **git**: `brew install git`
-  * **cmake**: `brew install cmake`
+  * git
+  * cmake: For building SFML/CSFML
+  * SFML dependencies
+    * flac
+    * freetype
+    * libogg
+    * libvorbis
+
+Installation via Homebrew:
+
+```sh
+brew install git cmake flac freetype libogg libvorbis
+```
 
 ## Summary
  - [Running this repository examples](#running-examples)
  - [Creating your project!](#creating-your-project)
 
 # Running examples
-## Fetching dependencies
-```sh
-## create your project name
-mkdir my-project
-cd my-project
+## Clone rust-sfml
 
-## create a vendors directory containing dependencies
-mkdir vendors
-cd vendors
-## rust-sfml
+```sh
 git clone https://github.com/jeremyletang/rust-sfml.git
-## CSFML
-git clone https://github.com/SFML/CSFML.git
-cd CSFML
-### - latest stable release
-git checkout $(git describe --tags $(git rev-list --tags --max-count=1))
-cd ..
-## SFML
-git clone https://github.com/SFML/SFML.git
-cd SFML
-### - latest stable release
-git checkout $(git describe --tags $(git rev-list --tags --max-count=1))
-cd ..
-```
-
-## Building dependencies
-```sh
-## SFML
-cd SFML
-cmake .
-make all
-cd ..
-
-## CSFML
-cd CSFML
-### - tell CSFML where to find SFML
-export SFML_DIR="$(pwd -P)/../SFML"
-cmake -DCMAKE_MODULE_PATH="$SFML_DIR/cmake" .
-make all
-cd ..
+cd rust-sfml
+git submodule update --init --recursive
 ```
 
 ## Launching pong example
+
 ```sh
-cd rust-sfml
+## from within rust-sfml directory
 
-## telling where to find dependencies libs
-export LIBRARY_PATH=$(pwd)/../SFML/lib:$(pwd)/../CSFML/lib
-export DYLD_LIBRARY_PATH=$(pwd)/../SFML/lib:$(pwd)/../CSFML/lib
+## indicate where to find SFML's lib dependencies
+export LIBRARY_PATH=/opt/homebrew/lib
 
-## runing pong example
-cd examples
+## running pong example
 cargo run --example pong
 ```
 
 # Creating your project
-## Fetching dependencies
+
 ```sh
 ## create your project name
-cargo init my-project
+cargo new my-project
 cd my-project
-
-## create a vendors directory containing dependencies
-mkdir vendors
-cd vendors
-## CSFML
-git clone https://github.com/SFML/CSFML.git
-cd CSFML
-### - latest stable release
-git checkout $(git describe --tags $(git rev-list --tags --max-count=1))
-cd ..
-## SFML
-git clone https://github.com/SFML/SFML.git
-cd SFML
-### - latest stable release
-git checkout $(git describe --tags $(git rev-list --tags --max-count=1))
-cd ..
-cd ..
+cargo add sfml
 ```
 
-## Tells your binary where to find libs
-```sh
-export LIBRARY_PATH=$(pwd)/vendors/SFML/lib:$(pwd)/vendors/CSFML/lib
-export DYLD_LIBRARY_PATH=$(pwd)/vendors/SFML/lib:$(pwd)/vendors/CSFML/lib
-```
+Create `my-project/build.rs` with the following contents:
 
-## Building dependencies
-```sh
-## SFML
-cd vendors/SFML
-cmake .
-make all
-cd ..
-
-## CSFML
-cd CSFML
-### - tell CSFML where to find SFML
-export SFML_DIR="$(pwd -P)/../SFML"
-cmake -DCMAKE_MODULE_PATH="$SFML_DIR/cmake" .
-make all
-cd ..
+```rust
+fn main() {
+    println!("cargo::rustc-link-search=native=/opt/homebrew/lib");
+    println!("cargo::rustc-link-arg=-ObjC");
+}
 ```
 
 ## Running
+
 Open `src/main.rs` and add these lines:
+
 ```rust
 extern crate sfml;
 
 use sfml::graphics::*;
-use sfml::window::*;
 use sfml::system::*;
+use sfml::window::*;
 
 fn main() {
     let mut window = RenderWindow::new(
@@ -129,12 +75,13 @@ fn main() {
         "SFML VertexArray accessors Example",
         Style::CLOSE,
         &Default::default(),
-    );
+    )
+    .unwrap();
     window.set_vertical_sync_enabled(true);
 
     let mut rectangle = RectangleShape::new();
     rectangle.set_size(Vector2f::new(100.0, 100.0));
-    rectangle.set_fill_color(&Color::rgb(255, 0, 100));
+    rectangle.set_fill_color(Color::rgb(255, 0, 100));
     rectangle.set_position(Vector2f::new(100.0, 100.0));
 
     loop {
@@ -143,14 +90,14 @@ fn main() {
             match ev {
                 Event::Closed => {
                     window.close();
-                    return ;
-                },
-                _ => {},
+                    return;
+                }
+                _ => {}
             }
         }
 
         // drawing
-        window.clear(&Color::BLACK);
+        window.clear(Color::BLACK);
         window.draw(&rectangle);
         window.display();
     }
@@ -159,4 +106,4 @@ fn main() {
 
 Then run your project: `cargo run`
 
-You should see a new window opening with a red Square in it!
+You should see a new window opening with a red square in it!
